@@ -1,0 +1,40 @@
+[
+  {
+    "id": "traders-place",
+    "name": "Traders Place",
+    "monogram": "TP",
+    "color": "#0f9d7a",
+    "author": "FolioWarden",
+    "version": "1.0.0",
+    "api": 1,
+    "status": "verified",
+    "description": {
+      "de": "Holt Positionen, Käufe und Verkäufe aus deinen Depots bei Traders Place. Am PC auch die Dokumente aus der Postbox.",
+      "en": "Fetches positions, purchases and sales from your Traders Place depots. On the PC also the documents in the mailbox.",
+      "fr": "Récupère les positions, achats et ventes de vos portefeuilles Traders Place. Sur le PC, aussi les documents de la messagerie.",
+      "es": "Descarga posiciones, compras y ventas de sus carteras en Traders Place. En el PC, también los documentos del buzón."
+    },
+    "provides": ["positions", "transactions", "documents"],
+    "hosts": ["tradersplace.de"],
+    "statements": ["baader bank", "traders place"]
+  },
+  {
+    "id": "ing",
+    "name": "ING",
+    "monogram": "ING",
+    "color": "#e8641b",
+    "author": "FolioWarden",
+    "version": "1.0.0",
+    "api": 1,
+    "status": "verified",
+    "description": {
+      "de": "Holt die Positionen aus deinem Direkt-Depot bei der ING in Deutschland. Frühere Käufe ergänzt du mit Abrechnungen als PDF.",
+      "en": "Fetches the positions of your Direkt-Depot at ING in Germany. Add earlier purchases with PDF statements.",
+      "fr": "Récupère les positions de votre Direkt-Depot chez ING en Allemagne. Ajoutez les achats antérieurs avec des relevés PDF.",
+      "es": "Descarga las posiciones de su Direkt-Depot en ING Alemania. Añada compras anteriores con extractos en PDF."
+    },
+    "provides": ["positions"],
+    "hosts": ["ing.de"],
+    "statements": ["ing-diba", "direkt-depot"]
+  }
+]
