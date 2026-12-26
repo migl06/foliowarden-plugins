@@ -27,7 +27,7 @@ Nobody pushes to `main` directly. One change is one issue, one branch and one pu
    ```bash
    node tools/build.mjs
    node tools/check.mjs --base origin/main
-   node --test tests/
+   node --test 'tests/*.test.mjs'
    python3 tools/privacy_check.py --all
    ```
 

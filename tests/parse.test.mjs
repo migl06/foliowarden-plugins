@@ -1,4 +1,4 @@
-// What the plugins make of the texts on a page. All data is invented.   node --test tests/
+// What the plugins make of the texts on a page. All data is invented.   node --test 'tests/*.test.mjs'
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

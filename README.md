@@ -77,7 +77,7 @@ GitHub counts the downloads the shop shows.
 
     node tools/build.mjs --check
     node tools/check.mjs
-    node --test tests/
+    node --test 'tests/*.test.mjs'
 
 `tools/check.mjs` reads the entries and plugin files without running them: form of an entry, no minified, encoded or loaded
 code, no address of a host that is not in `hosts`, and with `--base <commit>` whether changed code got a new version and is

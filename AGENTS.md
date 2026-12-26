@@ -94,7 +94,7 @@ looks for private data. CI rejects pull requests that carry attribution.
 ```bash
 node tools/build.mjs --check
 node tools/check.mjs --base origin/main
-node --test tests/
+node --test 'tests/*.test.mjs'
 python3 tools/privacy_check.py --all
 ```
 

@@ -79,7 +79,7 @@ jobs:
         with:
           node-version: "24"
       - name: Offline tests
-        run: node --test tests/
+        run: node --test 'tests/*.test.mjs'
 
   all-checks:
     # The one check that the protection of main requires: add a new job to `needs` and the settings stay as they are.
