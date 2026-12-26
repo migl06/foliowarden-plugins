@@ -60,8 +60,9 @@ For the maintainer. The app downloads `<id>.js` from the release `<id>-<version>
 `index.json` from `main`. So **publish the release first, then bring the entry into `main`**; the other way round, installing
 fails until the file exists.
 
-1. Put the new version on a branch of this repository: the plugin, its entry and the built `index.json`. Read the change and
-   wait for the checks. Do not merge yet. For a pull request from a fork, push the commit you reviewed to such a branch.
+1. Put the new version on a branch of this repository: the plugin, its entry and the built `index.json`. Open a pull request
+   for it, because the checks run only there. Read the change and wait for the checks. Do not merge yet. For a pull request from
+   a fork, push the commit you reviewed to such a branch and open a pull request of your own.
 2. **Actions → draft plugin release → Run workflow**: choose that branch and enter the plugin id. It checks the file against
    `index.json` and drafts the release with the tag and the file.
 3. Look at the draft under **Releases** (branch, commit, file) and publish it. A draft cannot be downloaded by the app.
