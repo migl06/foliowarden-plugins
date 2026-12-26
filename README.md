@@ -22,7 +22,8 @@ Unofficial, not connected to ING. The plugins only read. They can break when a b
 |---|---|
 | `plugins/<id>.js` | the plugin, one file. The steps it can use: `docs/plugins.md` of the app |
 | `plugins.json` | the entries as people edit them |
-| `index.json` | what the app reads: the same entries with checksum and size, written by `node tools/build.mjs` |
+| `icons/<id>.png` | optional logo of a plugin |
+| `index.json` | what the app reads: the same entries with checksum, size and logo, written by `node tools/build.mjs` |
 
 ## An entry
 
@@ -30,13 +31,25 @@ Unofficial, not connected to ING. The plugins only read. They can break when a b
 es), `provides` (`positions`, `transactions`, `documents`), `hosts` (every host the plugin opens, subdomains included) and, if the
 broker's PDF statements can be read, `statements` (words that identify them, lower case).
 
+Optional: `resources`, the hosts the broker's pages load subresources from (scripts, images and the like), in the same form as
+`hosts`.
+
+## Logos
+
+A logo is optional: `icons/<id>.png`, a square PNG of at most 100 KB (100,000 bytes). `node tools/build.mjs` then adds
+`"icon": {"path": "icons/<id>.png", "sha256": "…"}` to `index.json`; do not write `icon` into `plugins.json`.
+
+Only add a logo whose rights holder allows this use. Name the source of the logo and of that permission in `icons/SOURCES.md`
+and in the pull request. A logo that is free to download is not thereby free to use. Without permission, leave it out: the app
+has `monogram` and `color` for the tile. The MIT license of this repository does not cover logos.
+
 ## Submitting a plugin
 
 1. Open an issue that names the broker, without account data.
 2. Add the file and the entry with `"status": "unverified"`, then run `node tools/build.mjs` and `node --test tests/`.
 3. Open a pull request. Say what you tested and how. Use invented data only.
 
-Rules: read only, no orders; no other hosts than the broker's; readable code, not minified; no code loaded from elsewhere; login
+Rules: read only, no orders; no other hosts than the broker's (`resources` are for loading its pages, never for sending data); readable code, not minified; no code loaded from elsewhere; login
 data goes only into the broker's own form. Only a maintainer sets `verified`, for exactly one version. A new version starts as
 `unverified` again until it was read.
 
