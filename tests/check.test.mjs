@@ -65,6 +65,12 @@ for (const [name, code, error] of [
   test(`code refused: ${name}`, (t) => fails(repo(t, {}, code).run(), error));
 }
 
+test('a file that is not plain UTF-8 is refused: the phone could not verify it', (t) => {
+  fails(repo(t, {}, `\uFEFF${CODE}`).run(), /must be UTF-8/);
+  fails(repo(t, {}, Buffer.concat([Buffer.from(`${CODE}// `), Buffer.from([0xfc])])).run(), /must be UTF-8/);
+  passes(repo(t, {}, `${CODE}// ü €\n`).run());
+});
+
 test('a file without an entry is refused', (t) => {
   const { dir, run } = repo(t);
   writeFileSync(join(dir, 'plugins/helper.js'), '');

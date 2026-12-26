@@ -109,7 +109,13 @@ for (const file of readdirSync(new URL('../plugins', import.meta.url))) {
   if (!(file.endsWith('.js') && ids.has(file.slice(0, -3)))) problems.push(`plugins/${file}: no entry in plugins.json names it`);
 }
 if (!problems.length) {
-  for (const e of entries) checkCode(e.id, read(`plugins/${e.id}.js`), e.hosts);
+  for (const e of entries) {
+    const code = read(`plugins/${e.id}.js`);
+    // the phone hashes the decoded text: a byte order mark or a broken character would never match the checksum
+    const raw = readFileSync(new URL(`../plugins/${e.id}.js`, import.meta.url));
+    if (code.startsWith('\uFEFF') || !Buffer.from(code).equals(raw)) problems.push(`plugins/${e.id}.js: must be UTF-8 without a byte order mark`);
+    checkCode(e.id, code, e.hosts);
+  }
   const at = process.argv.indexOf('--base');
   if (at >= 0) {
     const ref = process.argv[at + 1];
