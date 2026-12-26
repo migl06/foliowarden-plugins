@@ -40,8 +40,8 @@ const OPTIONAL = {
 };
 
 const LOADED = [
-  [/\beval\s*\(|\bFunction\s*\(/, 'code built from text (eval, Function)'],
-  [/\bimport\s*\(|^\s*import\b[^(]*['"]|\bimportScripts\b|\brequire\s*\(/m, 'code loaded from elsewhere (import, require)'],
+  [/\beval\b|\bFunction\b/, 'code built from text (eval, Function)'],
+  [/\bimport\s*\(|(?:^|;)\s*import\b[^(]*['"]|\bimportScripts\b|\brequire\s*\(/m, 'code loaded from elsewhere (import, require)'],
   [/createElement\s*\(\s*['"`]script|<script\b|\.src\s*=/i, 'a script or resource added to a page'],
   [/\bWebAssembly\b|\batob\s*\(|\bfromCharCode\b|(\\x[0-9a-f]{2}){4}|[A-Za-z0-9+/]{200}/i, 'packed or encoded content'],
   [/\bset(Timeout|Interval)\s*\(\s*['"`]/, 'code built from text (timer with a string)'],
@@ -55,8 +55,9 @@ function checkCode(id, code, hosts) {
   for (const [pattern, what] of LOADED) if (pattern.test(code)) problems.push(`${file}: ${what}`);
 
   const allowed = (host) => hosts.some((h) => host === h || host.endsWith(`.${h}`));
-  // every address written out, also in comments; "//host" only at the start of a string
-  for (const [, scheme, authority] of code.matchAll(/(?:\b(https?|wss?|ftp):|(?<=['"`]))\/\/([^/?#'"`\s<>()\\,;]*)/gi)) {
+  // every address written out, also in comments; "//host" only at the start of a string;
+  // slashes may be escaped
+  for (const [, scheme, authority] of code.matchAll(/(?:\b(https?|wss?|ftp):|(?<=['"`]))(?:\\?\/){2}([^/?#'"`\s<>()\\,;]*)/gi)) {
     const host = authority.replace(/:\d+$/, '').toLowerCase();
     if (scheme && scheme.toLowerCase() !== 'https') problems.push(`${file}: only https, not ${scheme}://${authority}`);
     else if (!HOST.test(host)) problems.push(`${file}: the host of an address must be written out, not "${authority}"`);
