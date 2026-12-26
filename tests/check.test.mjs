@@ -38,6 +38,7 @@ test('a plain plugin passes', (t) => passes(repo(t).run()));
 
 for (const [name, entry, error] of [
   ['unknown field', { extra: 1 }, /unknown field "extra"/],
+  ['unknown field named like a built-in', { constructor: 1 }, /unknown field "constructor"/],
   ['missing language', { description: { de: 'x', en: 'x' } }, /"description"/],
   ['host as address', { hosts: ['https://broker.example'] }, /"hosts"/],
   ['other status', { status: 'trusted' }, /"status"/],

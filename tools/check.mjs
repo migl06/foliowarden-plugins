@@ -102,7 +102,7 @@ for (const e of entries) {
   const name = e.id ?? '(entry without id)';
   for (const [key, ok] of Object.entries(FIELDS)) if (!ok(e[key])) problems.push(`${name}: "${key}" is missing or wrong`);
   for (const [key, ok] of Object.entries(OPTIONAL)) if (key in e && !ok(e[key])) problems.push(`${name}: "${key}" is wrong`);
-  for (const key of Object.keys(e)) if (!(key in FIELDS) && !(key in OPTIONAL)) problems.push(`${name}: unknown field "${key}"`);
+  for (const key of Object.keys(e)) if (!Object.hasOwn(FIELDS, key) && !Object.hasOwn(OPTIONAL, key)) problems.push(`${name}: unknown field "${key}"`);
   if (ids.has(e.id)) problems.push(`${name}: listed twice`);
   ids.add(e.id);
 }
