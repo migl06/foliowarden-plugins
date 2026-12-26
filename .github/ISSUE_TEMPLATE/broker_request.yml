@@ -1,7 +1,7 @@
 name: Broker request
 description: Ask for support of another broker or bank
 title: "[Broker] "
-labels: [broker]
+labels: [broker, enhancement]
 body:
   - type: markdown
     attributes:
