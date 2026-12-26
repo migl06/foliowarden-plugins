@@ -56,9 +56,22 @@ and then read by the maintainer; only they set `verified`, for exactly one versi
 
 ## Releasing a version
 
-Create a release with the tag `<id>-<version>` (for example `ing-1.0.0`) and attach `plugins/<id>.js` under exactly the name
-`<id>.js`. Then merge the new `index.json` into `main`. GitHub counts the downloads the shop shows. Never replace the file of an
-existing release: the checksum would no longer fit.
+For the maintainer. The app downloads `<id>.js` from the release `<id>-<version>` (for example `ing-1.0.0`) and reads
+`index.json` from `main`. So **publish the release first, then bring the entry into `main`**; the other way round, installing
+fails until the file exists.
+
+1. Put the new version on a branch of this repository: the plugin, its entry and the built `index.json`. Read the change and
+   wait for the checks. Do not merge yet. For a pull request from a fork, push the commit you reviewed to such a branch.
+2. **Actions → draft plugin release → Run workflow**: choose that branch and enter the plugin id. It checks the file against
+   `index.json` and drafts the release with the tag and the file.
+3. Look at the draft under **Releases** (branch, commit, file) and publish it. A draft cannot be downloaded by the app.
+4. Merge into `main`. The file there must still be the released one; if it changed, it needs a higher version.
+
+The workflow stops if the tag or a release of that name, also a draft, already exists. Delete a wrong draft that was never
+published and run it again. Never replace or delete a published file or move its tag: raise the version instead.
+
+A version that is already in `main` without a release, such as the first one, is released from `main` in the same way.
+GitHub counts the downloads the shop shows.
 
 ## Tests
 

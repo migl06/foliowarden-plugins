@@ -1,0 +1,49 @@
+# Started by hand only. Drafts the release of one plugin version from the chosen branch; a person publishes it.
+name: draft plugin release
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Plugin id, as in index.json
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.id }}
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: index.json and the plugin files are in order
+        run: |
+          node tools/build.mjs --check
+          node tools/check.mjs
+          node --test tests/
+      - name: Draft the release
+        shell: bash
+        env:
+          # through the environment: the input is never part of the script
+          ID: ${{ inputs.id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(node tools/release.mjs "$ID")
+          # every tag and every release, drafts included; if GitHub does not answer, the step fails here
+          {
+            gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref'
+            gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name'
+          } > "$RUNNER_TEMP/taken"
+          node tools/release.mjs "$ID" --taken "$RUNNER_TEMP/taken"
+          gh release create "$tag" "plugins/$ID.js" --draft --target "$GITHUB_SHA" --title "$tag" \
+            --notes "SHA-256 of $ID.js: $(sha256sum "plugins/$ID.js" | cut -d' ' -f1)"
