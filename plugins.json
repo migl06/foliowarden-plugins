@@ -1,5 +1,24 @@
 [
   {
+    "id": "traders-place",
+    "name": "Traders Place",
+    "monogram": "TP",
+    "color": "#0f9d7a",
+    "author": "FolioWarden",
+    "version": "1.0.0",
+    "api": 1,
+    "status": "unverified",
+    "description": {
+      "de": "Holt Positionen, Käufe und Verkäufe aus deinen Depots bei Traders Place. Am PC auch die Dokumente aus der Postbox.",
+      "en": "Fetches positions, purchases and sales from your Traders Place depots. On the PC also the documents in the mailbox.",
+      "fr": "Récupère les positions, achats et ventes de vos portefeuilles Traders Place. Sur le PC, aussi les documents de la messagerie.",
+      "es": "Descarga posiciones, compras y ventas de sus carteras en Traders Place. En el PC, también los documentos del buzón."
+    },
+    "provides": ["positions", "transactions", "documents"],
+    "hosts": ["tradersplace.de"],
+    "statements": ["baader bank", "traders place"]
+  },
+  {
     "id": "ing",
     "name": "ING",
     "monogram": "ING",

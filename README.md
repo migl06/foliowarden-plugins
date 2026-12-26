@@ -5,6 +5,7 @@ installs from here, on the PC and on the phone.
 
 | Plugin | Reads | How | Status |
 |---|---|---|---|
+| Traders Place | positions, bookings, on the PC mailbox documents | mobile number, PIN and SMS code; hidden browser on the PC, login window on the phone | unverified |
 | ING (Germany) | positions | FinTS with approval in the ING app on the PC, login window on the phone | unverified |
 
 ING has never been run against the bank: no real fetch with this plugin has succeeded yet. It stays `unverified` until one has.
@@ -14,7 +15,18 @@ ING has never been run against the bank: no real fetch with this plugin has succ
 | Tested | turning the text of depot rows into positions, with invented data (`tests/parse.test.mjs`); this is the phone path only |
 | Not tested | on the PC: login, approval in the ING app, the FinTS fetch and its error messages. On the phone: the login window and finding the rows in the real page |
 
-Unofficial, not connected to ING. The plugins only read. They can break when a broker changes its pages.
+Traders Place has **not been verified**: nobody has confirmed a real fetch with this version of the plugin.
+
+| Traders Place | |
+|---|---|
+| Tested | turning invented texts into bookings, positions and the country code (`tests/parse.test.mjs`); a whole fetch on the PC through the app against an invented copy of the portal on this machine (`tests/portal_check.py`): login with SMS code, a notice, two depots, paged bookings |
+| Not tested | the real portal, on the PC or the phone; the phone path at all; whether the mailbox documents get saved; further servers the real pages may load parts from (none are listed, so the app refuses them) |
+
+The app no longer disguises its browser: it says that it is automated. The plugin has never been run against the portal like
+that, and Traders Place may refuse it. Read their terms of use first (see `docs/plugins.md` of the app). During a fetch the plugin
+confirms a notice the portal shows after login, and opening mailbox documents may mark them as read.
+
+Unofficial, not connected to ING or Traders Place. The plugins place no orders. They can break when a broker changes its pages.
 
 ## Layout
 
@@ -79,6 +91,7 @@ GitHub counts the downloads the shop shows.
     node tools/build.mjs --check
     node tools/check.mjs
     node --test 'tests/*.test.mjs'
+    APP=/path/to/foliowarden python3 tests/portal_check.py   # Traders Place in the app; needs the app's Python environment, not part of CI
 
 `tools/check.mjs` reads the entries and plugin files without running them: form of an entry, no minified, encoded or loaded
 code, no address of a host that is not in `hosts`, and with `--base <commit>` whether changed code got a new version and is
