@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem privately
+    url: https://github.com/migl06/foliowarden-plugins/security/advisories/new
+    about: Please do not open a public issue for security problems.
+  - name: Questions about the app
+    url: https://github.com/migl06/foliowarden/discussions
+    about: Ask and discuss here. Never post portfolio or login data.

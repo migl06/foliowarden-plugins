@@ -1,0 +1,96 @@
+# Pull requests from others run here: no secrets, read access only. Never change this to pull_request_target.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    name: private data and AI attribution
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          # the commits of a pull request themselves, not GitHub's merge of them
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: No private data in the files
+        run: python3 tools/privacy_check.py --all
+      - name: No private data or AI attribution in the new commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # without a base (first push, forced push, manual run) the whole history is checked
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then range="$BASE..HEAD"; else range=HEAD; fi
+          python3 tools/ai_notes.py --commits "$range"
+          python3 tools/privacy_check.py --history "$range"
+      - name: No AI attribution in the pull request text
+        if: github.event_name == 'pull_request'
+        env:
+          # through the environment: the text of a stranger is never part of the script
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s\n%s\n' "$TITLE" "$BODY" | python3 tools/ai_notes.py --text
+
+  plugins:
+    name: index, entries and plugin rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: index.json is up to date
+        run: node tools/build.mjs --check
+      - name: Entries, plugin files and versions
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          FROM_OTHERS: ${{ github.event_name == 'pull_request' && github.event.pull_request.user.login != github.repository_owner }}
+        run: |
+          # a pull request must have a base; without one (first push, manual run) only the files are checked
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] || git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            node tools/check.mjs --base "$BASE"
+          else
+            node tools/check.mjs
+          fi
+
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Offline tests
+        run: node --test tests/
+
+  all-checks:
+    # The one check that the protection of main requires: add a new job to `needs` and the settings stay as they are.
+    name: all checks passed
+    if: always()
+    needs: [privacy, plugins, tests]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job succeeded (a skipped or cancelled job counts as failed)
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do [ "$result" = success ] || exit 1; done

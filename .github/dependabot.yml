@@ -1,0 +1,9 @@
+# Weekly updates as pull requests; nothing merges by itself. There are no packages to update, only the actions.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}
+    commit-message: {prefix: "chore"}
+    groups:
+      actions: {patterns: ["*"]}

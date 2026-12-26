@@ -1,0 +1,49 @@
+name: Broker request
+description: Ask for support of another broker or bank
+title: "[Broker] "
+labels: [broker]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues are public. Never post portfolio or login data:** no holdings, amounts, account or depot numbers, PINs, TANs,
+        phone numbers, tokens, log files or page sources with such data, or screenshots of a real account. Use invented
+        data only. Report security problems privately, see the link on the issue page.
+  - type: input
+    id: broker
+    attributes:
+      label: Broker or bank
+      description: Name and country
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: How can the data be read?
+      description: Official API (link), export file (which format), web portal only, or unknown
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Positions, transactions, documents, orders? What do you need?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What has to work?
+  - type: textarea
+    id: help
+    attributes:
+      label: Can you help testing?
+      description: Never send login data to anyone; testing happens on your own device.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue contains no portfolio data, account numbers, login data or anything else I do not want to be public.
+          required: true

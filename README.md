@@ -24,6 +24,7 @@ Unofficial, not connected to ING. The plugins only read. They can break when a b
 | `plugins.json` | the entries as people edit them |
 | `icons/<id>.png` | optional logo of a plugin |
 | `index.json` | what the app reads: the same entries with checksum, size and logo, written by `node tools/build.mjs` |
+| `tools/` | the build and the checks of CI |
 
 ## An entry
 
@@ -46,12 +47,12 @@ has `monogram` and `color` for the tile. The MIT license of this repository does
 ## Submitting a plugin
 
 1. Open an issue that names the broker, without account data.
-2. Add the file and the entry with `"status": "unverified"`, then run `node tools/build.mjs` and `node --test tests/`.
+2. Add the file and the entry with `"status": "unverified"`, then run the checks below.
 3. Open a pull request. Say what you tested and how. Use invented data only.
 
-Rules: read only, no orders; no other hosts than the broker's (`resources` are for loading its pages, never for sending data); readable code, not minified; no code loaded from elsewhere; login
-data goes only into the broker's own form. Only a maintainer sets `verified`, for exactly one version. A new version starts as
-`unverified` again until it was read.
+The whole way, the rules for plugins and the rights to contributions: [CONTRIBUTING.md](CONTRIBUTING.md). In short: read only,
+no orders; only the broker's hosts; readable code, nothing loaded from elsewhere. Every new version is checked automatically
+and then read by the maintainer; only they set `verified`, for exactly one version.
 
 ## Releasing a version
 
@@ -62,6 +63,11 @@ existing release: the checksum would no longer fit.
 ## Tests
 
     node tools/build.mjs --check
+    node tools/check.mjs
     node --test tests/
+
+`tools/check.mjs` reads the entries and plugin files without running them: form of an entry, no minified, encoded or loaded
+code, no address of a host that is not in `hosts`, and with `--base <commit>` whether changed code got a new version and is
+`unverified`. It finds mistakes, not every trick.
 
 [MIT](LICENSE)

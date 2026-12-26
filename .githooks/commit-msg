@@ -1,0 +1,5 @@
+#!/bin/sh
+# Removes AI attribution from the commit message, then looks for private data in what is left.
+root="$(git rev-parse --show-toplevel)"
+python3 "$root/tools/ai_notes.py" --hook "$1" || exit 1
+exec python3 "$root/tools/privacy_check.py" --message "$1"
