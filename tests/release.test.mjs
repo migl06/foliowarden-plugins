@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -55,4 +55,15 @@ test('an existing tag or release is never replaced', (t) => {
   }
   assert.equal(taken('refs/tags/muster-1.2.01\nmuster-1.1.0\n').status, 0);
   assert.equal(taken('').status, 0);
+});
+
+test('the workflow runs plugin code only without write access', () => {
+  const workflow = readFileSync(new URL('../.github/workflows/release.yml', import.meta.url), 'utf8');
+  const [top, check, draft] = workflow.split(/^  (?:check|draft):$/m);
+  assert.match(top, /^permissions:\n  contents: read$/m);
+  assert.match(check, /node --test/);
+  assert.doesNotMatch(check, /contents: write|github\.token|secrets\./);
+  assert.match(draft, /needs: check/);
+  assert.match(draft, /contents: write/);
+  assert.doesNotMatch(draft, /node --test/);
 });
