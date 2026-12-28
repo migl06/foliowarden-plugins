@@ -19,9 +19,25 @@ asks. All other rules apply everywhere.
 
 Only tiny changes go without an issue: a typo, a broken link, a one-line edit of a document.
 
+## Label every issue
+
+Each issue says what it is with exactly one kind label, and how hard it is with exactly one difficulty label.
+
+| Kind label | For | Commit prefix |
+|---|---|---|
+| `bug` | something does not work | `fix:` |
+| `enhancement` | a new feature or an improvement | `feat:` |
+| `documentation` | only docs, texts or pictures | `docs:` |
+| `maintenance` | CI, build, tooling, refactoring, releases | `chore:` |
+| `dependencies` | updates of packages and actions | `chore:` |
+| `question` | a decision or research before any code | |
+
+Topic labels such as `accessibility` or `broker` come on top and do not replace the kind. There are no status labels: the
+assignee, the linked pull request and open or closed show the state. A pull request that only fixes its issue needs no labels.
+
 ## Take only work that fits your model
 
-Each open issue has one label `difficulty: 1` to `difficulty: 5`. It rates the AI work still to do.
+The difficulty labels are `difficulty: 1` to `difficulty: 5`. They rate the AI work still to do.
 
 | Level | Typical work here | Who takes it |
 |---|---|---|
@@ -38,7 +54,8 @@ satisfies such a criterion.
 - Read the labels before you start. If the level is above what your model may take, do not start: say which level it is and
   that a stronger model is recommended.
 - If the work is easier or harder than its label, change the label and give the reason in a comment.
-- A new issue gets one difficulty label, and `needs-human` where it applies.
+- A new issue gets one kind label, one difficulty label, and `needs-human` where it applies. A form sets the kind only if
+  it was used in the browser, so add it yourself with `gh issue create --label`.
 
 ## One issue, one branch, one worktree, one pull request
 
